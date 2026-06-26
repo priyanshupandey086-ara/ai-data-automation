@@ -1,0 +1,30 @@
+/* Structural Layout Reflows */
+.feature-wrapper {
+  transition: all 350ms ease-in-out;
+}
+
+.accordion-content {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 350ms ease-in-out;
+}
+
+.accordion-content > div {
+  overflow: hidden;
+}
+
+/* Mobile State */
+@media (max-width: 768px) {
+  .feature-node[data-active="true"] .accordion-content {
+    grid-template-rows: 1fr;
+  }
+}
+
+/* Micro-interactions */
+.feature-node {
+  transition: transform 150ms ease-out, box-shadow 150ms ease-out;
+}
+
+.feature-node:hover {
+  transform: translateY(-4px);
+}
